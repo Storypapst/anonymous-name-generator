@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nickname Generator</title>
+  <link rel="stylesheet" href="/nickname-widget.css?v=5">
+</head>
+<body>
+  <div class="demo-page">
+    <div class="demo-card">
+      <h1>Anonymous Display Name</h1>
+
+      <div id="nickname-widget"></div>
+
+      <div class="demo-field">
+        <div class="demo-field-avatar" id="field-avatar"></div>
+        <span class="demo-field-name" id="field-name">Press the dice to generate...</span>
+        <div id="field-dice-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/nickname-widget.js?v=5"></script>
+  <script>
+    // Create mini dice for the form field
+    var miniDice = NicknameWidget.createDice('div', 'demo-field-dice');
+    document.getElementById('field-dice-container').replaceWith(miniDice);
+
+    var widget = NicknameWidget.init('#nickname-widget', {
+      lang: 'de',
+      apiBase: '/api',
+      svgBase: '/animals-svg',
+      onGenerate: function(nick) {
+        document.getElementById('field-name').textContent = nick.displayName;
+        syncFieldAvatar();
+        NicknameWidget.rollDice(miniDice);
+      }
+    });
+
+    miniDice.addEventListener('click', function() {
+      widget.generate();
+    });
+
+    function syncFieldAvatar() {
+      var source = document.querySelector('.nw-avatar');
+      var target = document.getElementById('field-avatar');
+      if (source) {
+        target.style.backgroundColor = source.style.backgroundColor;
+        var svg = source.querySelector('svg');
+        if (svg) {
+          while (target.firstChild) target.removeChild(target.firstChild);
+          target.appendChild(svg.cloneNode(true));
+        }
+      }
+    }
+  </script>
+</body>
+</html>

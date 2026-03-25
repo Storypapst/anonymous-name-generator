@@ -1,0 +1,378 @@
+/* NicknameWidget styles */
+
+.nw-widget {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.nw-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.nw-lang-select {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+}
+
+.nw-lang-select:focus {
+  border-color: #CC1E1C;
+  box-shadow: 0 0 0 2px rgba(204, 30, 28, 0.2);
+}
+
+.nw-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nw-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nw-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nw-name {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: center;
+  min-height: 2rem;
+  line-height: 2rem;
+}
+
+.nw-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* --- Gooey Dice Button --- */
+
+.nw-dice-btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nw-dice-btn:hover {
+  border-color: #CC1E1C;
+  box-shadow: 0 0 0 2px rgba(204, 30, 28, 0.15);
+}
+
+.nw-dice-btn .nw-dice-inner {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.nw-dice-btn .nw-dice-dots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  filter: url("#nw-goo");
+}
+
+.nw-dice-btn .nw-dot {
+  position: absolute;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: transform 0.4s;
+}
+
+.nw-dice-btn .nw-dot.nw-dot-active {
+  background: #CC1E1C;
+  transform: scale(0);
+}
+
+.nw-dice-btn .nw-dot.nw-dot-inactive {
+  background: #646D78;
+}
+
+/* Dot positions (3x3 grid in 32px container, 6px dots) */
+.nw-dice-btn .nw-dot:nth-child(1) { left: 0; top: 0; }
+.nw-dice-btn .nw-dot:nth-child(2) { right: 0; top: 0; }
+.nw-dice-btn .nw-dot:nth-child(3) { right: 0; bottom: 0; }
+.nw-dice-btn .nw-dot:nth-child(4) { left: 0; bottom: 0; }
+.nw-dice-btn .nw-dot:nth-child(5) { left: 0; top: calc(50% - 3px); }
+.nw-dice-btn .nw-dot:nth-child(6) { right: 0; top: calc(50% - 3px); }
+.nw-dice-btn .nw-dot:nth-child(7) { top: 0; left: calc(50% - 3px); }
+.nw-dice-btn .nw-dot:nth-child(8) { top: calc(50% - 3px); left: calc(50% - 3px); }
+.nw-dice-btn .nw-dot:nth-child(9) { bottom: 0; left: calc(50% - 3px); }
+
+/* Dice face patterns — active dots become visible, inactive become hidden */
+.nw-dice-btn[data-nr="1"] .nw-dot:nth-child(8) { transform: scale(1); }
+.nw-dice-btn[data-nr="1"] .nw-dot-inactive:nth-child(8) { transform: scale(0); }
+
+.nw-dice-btn[data-nr="2"] .nw-dot:nth-child(2),
+.nw-dice-btn[data-nr="2"] .nw-dot:nth-child(4) { transform: scale(1); }
+.nw-dice-btn[data-nr="2"] .nw-dot-inactive:nth-child(2),
+.nw-dice-btn[data-nr="2"] .nw-dot-inactive:nth-child(4) { transform: scale(0); }
+
+.nw-dice-btn[data-nr="3"] .nw-dot:nth-child(2),
+.nw-dice-btn[data-nr="3"] .nw-dot:nth-child(4),
+.nw-dice-btn[data-nr="3"] .nw-dot:nth-child(8) { transform: scale(1); }
+.nw-dice-btn[data-nr="3"] .nw-dot-inactive:nth-child(2),
+.nw-dice-btn[data-nr="3"] .nw-dot-inactive:nth-child(4),
+.nw-dice-btn[data-nr="3"] .nw-dot-inactive:nth-child(8) { transform: scale(0); }
+
+.nw-dice-btn[data-nr="4"] .nw-dot:nth-child(1),
+.nw-dice-btn[data-nr="4"] .nw-dot:nth-child(2),
+.nw-dice-btn[data-nr="4"] .nw-dot:nth-child(3),
+.nw-dice-btn[data-nr="4"] .nw-dot:nth-child(4) { transform: scale(1); }
+.nw-dice-btn[data-nr="4"] .nw-dot-inactive:nth-child(1),
+.nw-dice-btn[data-nr="4"] .nw-dot-inactive:nth-child(2),
+.nw-dice-btn[data-nr="4"] .nw-dot-inactive:nth-child(3),
+.nw-dice-btn[data-nr="4"] .nw-dot-inactive:nth-child(4) { transform: scale(0); }
+
+.nw-dice-btn[data-nr="5"] .nw-dot:nth-child(1),
+.nw-dice-btn[data-nr="5"] .nw-dot:nth-child(2),
+.nw-dice-btn[data-nr="5"] .nw-dot:nth-child(3),
+.nw-dice-btn[data-nr="5"] .nw-dot:nth-child(4),
+.nw-dice-btn[data-nr="5"] .nw-dot:nth-child(8) { transform: scale(1); }
+.nw-dice-btn[data-nr="5"] .nw-dot-inactive:nth-child(1),
+.nw-dice-btn[data-nr="5"] .nw-dot-inactive:nth-child(2),
+.nw-dice-btn[data-nr="5"] .nw-dot-inactive:nth-child(3),
+.nw-dice-btn[data-nr="5"] .nw-dot-inactive:nth-child(4),
+.nw-dice-btn[data-nr="5"] .nw-dot-inactive:nth-child(8) { transform: scale(0); }
+
+.nw-dice-btn[data-nr="6"] .nw-dot:nth-child(1),
+.nw-dice-btn[data-nr="6"] .nw-dot:nth-child(2),
+.nw-dice-btn[data-nr="6"] .nw-dot:nth-child(3),
+.nw-dice-btn[data-nr="6"] .nw-dot:nth-child(4),
+.nw-dice-btn[data-nr="6"] .nw-dot:nth-child(5),
+.nw-dice-btn[data-nr="6"] .nw-dot:nth-child(6) { transform: scale(1); }
+.nw-dice-btn[data-nr="6"] .nw-dot-inactive:nth-child(1),
+.nw-dice-btn[data-nr="6"] .nw-dot-inactive:nth-child(2),
+.nw-dice-btn[data-nr="6"] .nw-dot-inactive:nth-child(3),
+.nw-dice-btn[data-nr="6"] .nw-dot-inactive:nth-child(4),
+.nw-dice-btn[data-nr="6"] .nw-dot-inactive:nth-child(5),
+.nw-dice-btn[data-nr="6"] .nw-dot-inactive:nth-child(6) { transform: scale(0); }
+
+/* --- Demo page styles --- */
+
+.demo-page {
+  min-height: 100vh;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.demo-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  max-width: 440px;
+  width: 100%;
+}
+
+.demo-card h1 {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+.demo-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #f9fafb;
+}
+
+.demo-field label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.demo-field-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.demo-field-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.demo-field-name {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1f2937;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-field-dice {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.demo-field-dice:hover {
+  border-color: #CC1E1C;
+}
+
+.demo-field-dice .nw-dice-inner {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.demo-field-dice .nw-dice-dots {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  list-style: none;
+  margin: 0; padding: 0;
+  filter: url("#nw-goo-sm");
+}
+
+.demo-field-dice .nw-dot {
+  position: absolute;
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transition: transform 0.4s;
+}
+
+.demo-field-dice .nw-dot.nw-dot-active {
+  background: #CC1E1C;
+  transform: scale(0);
+}
+
+.demo-field-dice .nw-dot.nw-dot-inactive {
+  background: #646D78;
+}
+
+/* Mini dice dot positions (18px container, 4px dots) */
+.demo-field-dice .nw-dot:nth-child(1) { left: 0; top: 0; }
+.demo-field-dice .nw-dot:nth-child(2) { right: 0; top: 0; }
+.demo-field-dice .nw-dot:nth-child(3) { right: 0; bottom: 0; }
+.demo-field-dice .nw-dot:nth-child(4) { left: 0; bottom: 0; }
+.demo-field-dice .nw-dot:nth-child(5) { left: 0; top: calc(50% - 2px); }
+.demo-field-dice .nw-dot:nth-child(6) { right: 0; top: calc(50% - 2px); }
+.demo-field-dice .nw-dot:nth-child(7) { top: 0; left: calc(50% - 2px); }
+.demo-field-dice .nw-dot:nth-child(8) { top: calc(50% - 2px); left: calc(50% - 2px); }
+.demo-field-dice .nw-dot:nth-child(9) { bottom: 0; left: calc(50% - 2px); }
+
+/* Mini dice face patterns */
+.demo-field-dice[data-nr="1"] .nw-dot:nth-child(8) { transform: scale(1); }
+.demo-field-dice[data-nr="1"] .nw-dot-inactive:nth-child(8) { transform: scale(0); }
+
+.demo-field-dice[data-nr="2"] .nw-dot:nth-child(2),
+.demo-field-dice[data-nr="2"] .nw-dot:nth-child(4) { transform: scale(1); }
+.demo-field-dice[data-nr="2"] .nw-dot-inactive:nth-child(2),
+.demo-field-dice[data-nr="2"] .nw-dot-inactive:nth-child(4) { transform: scale(0); }
+
+.demo-field-dice[data-nr="3"] .nw-dot:nth-child(2),
+.demo-field-dice[data-nr="3"] .nw-dot:nth-child(4),
+.demo-field-dice[data-nr="3"] .nw-dot:nth-child(8) { transform: scale(1); }
+.demo-field-dice[data-nr="3"] .nw-dot-inactive:nth-child(2),
+.demo-field-dice[data-nr="3"] .nw-dot-inactive:nth-child(4),
+.demo-field-dice[data-nr="3"] .nw-dot-inactive:nth-child(8) { transform: scale(0); }
+
+.demo-field-dice[data-nr="4"] .nw-dot:nth-child(1),
+.demo-field-dice[data-nr="4"] .nw-dot:nth-child(2),
+.demo-field-dice[data-nr="4"] .nw-dot:nth-child(3),
+.demo-field-dice[data-nr="4"] .nw-dot:nth-child(4) { transform: scale(1); }
+.demo-field-dice[data-nr="4"] .nw-dot-inactive:nth-child(1),
+.demo-field-dice[data-nr="4"] .nw-dot-inactive:nth-child(2),
+.demo-field-dice[data-nr="4"] .nw-dot-inactive:nth-child(3),
+.demo-field-dice[data-nr="4"] .nw-dot-inactive:nth-child(4) { transform: scale(0); }
+
+.demo-field-dice[data-nr="5"] .nw-dot:nth-child(1),
+.demo-field-dice[data-nr="5"] .nw-dot:nth-child(2),
+.demo-field-dice[data-nr="5"] .nw-dot:nth-child(3),
+.demo-field-dice[data-nr="5"] .nw-dot:nth-child(4),
+.demo-field-dice[data-nr="5"] .nw-dot:nth-child(8) { transform: scale(1); }
+.demo-field-dice[data-nr="5"] .nw-dot-inactive:nth-child(1),
+.demo-field-dice[data-nr="5"] .nw-dot-inactive:nth-child(2),
+.demo-field-dice[data-nr="5"] .nw-dot-inactive:nth-child(3),
+.demo-field-dice[data-nr="5"] .nw-dot-inactive:nth-child(4),
+.demo-field-dice[data-nr="5"] .nw-dot-inactive:nth-child(8) { transform: scale(0); }
+
+.demo-field-dice[data-nr="6"] .nw-dot:nth-child(1),
+.demo-field-dice[data-nr="6"] .nw-dot:nth-child(2),
+.demo-field-dice[data-nr="6"] .nw-dot:nth-child(3),
+.demo-field-dice[data-nr="6"] .nw-dot:nth-child(4),
+.demo-field-dice[data-nr="6"] .nw-dot:nth-child(5),
+.demo-field-dice[data-nr="6"] .nw-dot:nth-child(6) { transform: scale(1); }
+.demo-field-dice[data-nr="6"] .nw-dot-inactive:nth-child(1),
+.demo-field-dice[data-nr="6"] .nw-dot-inactive:nth-child(2),
+.demo-field-dice[data-nr="6"] .nw-dot-inactive:nth-child(3),
+.demo-field-dice[data-nr="6"] .nw-dot-inactive:nth-child(4),
+.demo-field-dice[data-nr="6"] .nw-dot-inactive:nth-child(5),
+.demo-field-dice[data-nr="6"] .nw-dot-inactive:nth-child(6) { transform: scale(0); }
